@@ -2,7 +2,7 @@
 
 ## Overview
 
-While this package comes with [twelve subcortical and cerebellar atlases](https://anniegbryant.github.io/subcortex_visualization/atlas_info/), you can add any new segmentation (cortical or non-cortical) by converting your volumetric atlas into a two-dimensional scalable vector graphic (SVG) scaffold.
+While this package comes with [sixteen subcortical and cerebellar atlases](https://anniegbryant.github.io/subcortex_visualization/atlas_info/), you can add any new segmentation (cortical or non-cortical) by converting your volumetric atlas into a two-dimensional scalable vector graphic (SVG) scaffold.
 This scaffold can then be used with the same `plot_subcortical_data` function as the pre-packaged atlases.
 
 We'll walk through two complementary workflows for creating this vector scaffold (each with its own pros and cons), which are both available in the [`adding_new_atlases/`](https://github.com/anniegbryant/subcortex_visualization/tree/main/adding_new_atlases/) directory of the repository:
@@ -125,12 +125,13 @@ This comprises the only manual step in the semi-automated workflow: creating thr
 A separate CSV is required for the left hemisphere, right hemisphere, and both hemispheres together (the last of which should just be the left + right hemispheres pasted together in one CSV, though the plot order should continue numbering).
 Each CSV must contain the following columns:
 
-<!-- | Column | Description |
+| Column | Description |
 |--------|-------------|
 | `region` | Region name matching the SVG filename (e.g. `hippocampus`) |
+| `Hemisphere` | `L`, `R`, `V`, `B`, `BL`, or `BR` (see the note below) |
+| `seg_index` | Integer assigned to the region in the NIfTI segmentation volume |
 | `face` | View name: `medial`, `lateral`, `superior`, or `inferior` |
 | `plot_order` | Integer; 1 = drawn first (bottom of the stack), higher values = drawn on top |
-| `Hemisphere` | `L`, `R`, `V`, `B`, `BL`, or `BR` | -->
 
 !!! important "A note about hemisphere annotation"
     In the above table, 'L' and 'R' correspond to the left and right hemispheres, respectively.
@@ -165,20 +166,21 @@ subcortex_visualization/
 subcortexVisualizationR/
   inst/
     extdata/
-      My_Atlas/
-        - My_Atlas_both_ordering.csv
-        - My_Atlas_L_ordering.csv
-        - My_Atlas_R_ordering.csv
-        vectors/
-          - RegionA_L_lateral.svg
-          ...
+      data/
+        My_Atlas/
+          - My_Atlas_both_ordering.csv
+          - My_Atlas_L_ordering.csv
+          - My_Atlas_R_ordering.csv
+          vectors/
+            - RegionA_L_lateral.svg
+            ...
 ```
 
 To get a sense of what these files look like with an atlas we've already implemented, here are the three region layering order CSVs for the Melbourne Subcortex Atlas (S1 resolution):
 
-* [Melbourne_S1_L_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1_L_ordering.csv)
-* [Melbourne_S1_R_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1_R_ordering.csv)
-* [Melbourne_S1_both_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1_both_ordering.csv)
+* [Melbourne_S1_L_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1/Melbourne_S1_L_ordering.csv)
+* [Melbourne_S1_R_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1/Melbourne_S1_R_ordering.csv)
+* [Melbourne_S1_both_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1/Melbourne_S1_both_ordering.csv)
 
 
 ### Running the full pipeline
@@ -199,12 +201,12 @@ atlas_SVG_output_path=${repository_path}/subcortex_visualization/data/${atlas_na
 
 # Mesh smoothing parameters, feel free to change these as suits your atlas
 smooth_i=20   # Number of Laplacian smoothing iterations
-smooth_f=0.9  # Smoothing factor per iteration (0–1)
+smooth_f=0.7  # Smoothing factor per iteration (0–1)
 cmap=viridis  # Matplotlib colormap for region colors
 
 # Input file paths
-atlas_nii=${atlas_data_path}/${atlas_name}/${atlas_name}.nii.gz
-atlas_lookup_txt=${atlas_data_path}/${atlas_name}/${atlas_name}_lookup.txt
+atlas_nii=${atlas_data_path}/${atlas_name}.nii.gz
+atlas_lookup_txt=${atlas_data_path}/${atlas_name}_lookup.txt
 
 # Run the pipeline
 python automate_create_meshes_and_SVGs.py \
@@ -296,7 +298,7 @@ If there are substantial structural differences between the left and right hemis
 ##### Alternative scenario: all regions in separate NIfTI files
 
 While some atlases are provided as a single NIfTI file, where each voxel is assigned an integer value corresponding to its region index, others are distributed with individual NIfTI files for each region.
-For example, in the [Brainstem Navigator](https://www.nitrc.org/projects/brainstemnavig) atlas by [Biancardi and colleagues (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4684653/), the 66 regions between the two hemispheres (including midline structures) are distributed as separate NIfTI files.
+For example, in the [Brainstem Navigator](https://www.nitrc.org/projects/brainstemnavig) atlas by [Bianciardi and colleagues (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4684653/), the 66 regions between the two hemispheres (including midline structures) are distributed as separate NIfTI files.
 
 For such cases, we have shared an alternative Python script, [`individual_volumes_to_mesh_mz3.py`](https://github.com/anniegbryant/subcortex_visualization/tree/main/adding_new_atlases/manual_pipeline_code/individual_volumes_to_mesh_mz3.py), that works the same way as the [`volume_to_mesh_mz3.py`](https://github.com/anniegbryant/subcortex_visualization/tree/main/adding_new_atlases/manual_pipeline_code/volume_to_mesh_mz3.py), but constructs each region mesh from a separate NIfTI rather than composite.
 The syntax would be as follows, for the right hemisphere only (using the Brainstem Navigator atlas as an example, which should be downloaded first):
@@ -327,8 +329,8 @@ The syntax would be as follows, for the right hemisphere only (using the Brainst
 
 #### Visualizing the 3D mesh
 
-Once you have your combined 3D mesh in `.mz3` format (in our example, that's `Tian_Subcortex_S1_3T_1mm.mz3`), you can visualize this using the [`Surf Ice`](https://github.com/neurolabusc/surf-ice) GUI software.
-Boot up Surf Ice and open the `Tian_Subcortex_S1_3T_1mm.mz3` file (using File > Open to select Tian_Subcortex_S1_3T_1mm.mz3), and you should have a color-coded three-dimensional mesh rendered on your screen.
+Once you have your combined 3D mesh in `.mz3` format (in our example, that's `Melbourne_S1.mz3`), you can visualize this using the [`Surf Ice`](https://github.com/neurolabusc/surf-ice) GUI software.
+Boot up Surf Ice and open the `Melbourne_S1.mz3` file (using File > Open to select Melbourne_S1.mz3), and you should have a color-coded three-dimensional mesh rendered on your screen.
 
 ![3D mesh rotation GIF](images/surfice_example.gif){ width="90%" }
 
@@ -361,8 +363,8 @@ Once you finish, when you take away the 3D mesh PNG underneath, you should have 
 
 ### 🗂️ Step 3. Labeling each region in the SVG metadata
 
-After you finish tracing the outline for each region, you can store the name of that region along with the face (medial or lateral) and hemisphere (right or left) to identify that region programmatically in Python/R (depending on the version of `subcortex_visualization` you are working with).
-In Inkscape, you can accomplish this by selecting a given region (here, the left putamen shown on the lateral face).
+After you finish tracing the outline for each region, you can store the name of that region along with the face (medial, lateral, superior, or inferior) and hemisphere (right or left) to identify that region programmatically in Python/R (depending on the version of `subcortex_visualization` you are working with).
+In Inkscape, you can accomplish this by selecting a given region (here, the right putamen shown on the lateral face).
 In the 'Object Properties' pane shown on the right, in the 'Title' text box, you should then put the name of the region (e.g., 'putamen'), face (e.g., 'lateral'), and hemisphere (e.g., 'R'), all as one string separated by underscores, as shown in the screenshot.
 In other words, for the highlighted region, its title should be 'putamen_lateral_R':
 
@@ -370,39 +372,71 @@ In other words, for the highlighted region, its title should be 'putamen_lateral
 
 Once you add the title to each region, congrats, you've finished creating the vector graphic for the given hemisphere for your custom atlas!
 
-#### Repeating for the other hemisphere
+#### Repeating for the other hemisphere and views
 
 You may notice that the above SVG image is saved as 'Melbourne_S1_R.svg', which indicates that this file corresponds to the Melbourne Subcortex Atlas at granularity level S1 in the Right hemisphere (R).
+For the package, each view is saved as its own file (e.g., 'Melbourne_S1_R_lateral.svg'), as described below.
 
-If your atlas is left-right symmetric, you can just copy-paste the SVG objects into a new file named e.g., 'Melbourne_S1_L.svg', making sure you (1) flip the image along the y-axis (i.e., left-right mirror) and update each region's Title to end with '_L' rather than '_R'.
+If your atlas is left-right symmetric, you can just copy-paste the SVG objects into a new file for the left hemisphere (e.g., 'Melbourne_S1_L_lateral.svg'), making sure you flip the image along the y-axis (i.e., left-right mirror) and update each region's Title to end with '_L' rather than '_R'.
 
-#### Combining the left and right hemispheres into one image
+Repeat the tracing for each view you want to support (medial, lateral, superior, and inferior for the atlases included in this package), saving one SVG per hemisphere and view.
 
-Once you have both hemispheres traced, the last step here is to copy-paste the left and right hemisphere vector graphics into the same image for an SVG corresponding to both hemispheres, named e.g. 'Melbourne_S1_both.svg'.
-Make sure all the individual regions have appropriate Title text fields corresponding to the region name, face, and hemisphere.
+#### Saving your traced SVGs
+
+The package draws your traced SVGs directly: for each hemisphere and view, it reads the matching file and colors each region's outline by looking up its Title, layering regions according to the lookup tables described below.
+So, all you need is one SVG per hemisphere and view, named `{atlas}_{hemisphere}_{view}.svg` (e.g., `My_Atlas_R_lateral.svg`), where:
+
+* `{atlas}` is the name you'll pass as `atlas=` when plotting (and the name of the atlas folder described below);
+* `{hemisphere}` is 'L' or 'R'; and
+* `{view}` is 'medial', 'lateral', 'superior', or 'inferior'.
+
+Every region in a file should have a Title in the format `{region}_{view}_{hemisphere}` (e.g., 'putamen_lateral_R').
+Bilateral midline regions (see the hemisphere note in the lookup table section below) should use 'B' as their hemisphere in every file (e.g., 'PAG_superior_B').
+
+For the superior and inferior views, you can optionally add a combined image of both hemispheres traced together, named `{atlas}_both_{view}.svg` (e.g., `My_Atlas_both_superior.svg`), with each region titled the same way.
+When you plot both hemispheres, this combined image is drawn as a single panel; without it, the left and right hemisphere images are drawn as separate panels.
+Here's what a combined both-hemisphere image looks like in Inkscape for the Melbourne S1 atlas:
 
 ![Combining hemispheres Inkscape](images/Melbourne_S1_both_inkscape.png)
 
+!!! important "Apply transforms before saving"
+    The package reads the raw path coordinates and does not apply SVG `transform` attributes.
+    Before saving, apply or remove any transforms (for example, those left over from mirroring the left hemisphere or from Inkscape layers/groups), e.g. with `Path > Object to Path` and Inkscape's 'Store transformation: Optimized' preference.
+    Otherwise, some regions may appear shifted or mirrored when plotted.
+
 ### 🗂️ Step 4. Organizing the file structure correctly for your custom atlas
 
-Once you have all your regions traced in the left and right hemispheres for your segmentation, copy the SVGs to the `subcortex_visualization/data/` folder (for the Python package) and the `subcortexVisualizationR/inst/extdata/` folder (for the R package) with the following structure:
+Once you have one SVG per hemisphere and view, create a folder named after your atlas and copy the SVGs into it.
+Put that folder in `subcortex_visualization/data/` (for the Python package) and in `subcortexVisualizationR/inst/extdata/data/` (for the R package), with the following structure:
 
 ```bash
 # Python package file structure
 subcortex_visualization/
     data/
-        - My_Atlas_both.svg
-        - My_Atlas_L.svg
-        - My_Atlas_R.svg
+        My_Atlas/
+            - My_Atlas_L_lateral.svg
+            - My_Atlas_L_medial.svg
+            - My_Atlas_L_superior.svg
+            - My_Atlas_L_inferior.svg
+            - My_Atlas_R_lateral.svg
+            - My_Atlas_R_medial.svg
+            - My_Atlas_R_superior.svg
+            - My_Atlas_R_inferior.svg
+            - My_Atlas_both_superior.svg   # optional
+            - My_Atlas_both_inferior.svg   # optional
 
 # R package file structure
 subcortexVisualizationR/
     inst/
         extdata/
-        - My_Atlas_both.svg
-        - My_Atlas_L.svg
-        - My_Atlas_R.svg
+            data/
+                My_Atlas/
+                    - My_Atlas_L_lateral.svg
+                    ...
 ```
+
+The package recognizes this layout automatically from the file names, so there's nothing else to configure.
+(Atlases created with the [semi-automated pipeline](#-semi-automated-pipeline) instead store one SVG per region in a `vectors/` subfolder; if an atlas folder contains a `vectors/` subfolder, that layout is used.)
 
 #### 🔎 Lookup tables to indicate the order for drawing regions
 
@@ -411,12 +445,13 @@ Home stretch, you're almost done 🏃‍♀️
 A separate CSV is required for the left hemisphere, right hemisphere, and both hemispheres together (the last of which should just be the left + right hemispheres pasted together in one CSV, though the plot order should continue numbering).
 Each CSV must contain the following columns:
 
-<!-- | Column | Description |
+| Column | Description |
 |--------|-------------|
-| `region` | Region name matching the SVG filename (e.g. `hippocampus`) |
+| `region` | Region name matching the start of each traced path's `<title>` (e.g. `putamen` for `putamen_lateral_R`) |
+| `Hemisphere` | `L`, `R`, `V`, `B`, `BL`, or `BR` (see the note below) |
+| `seg_index` | Integer assigned to the region in the NIfTI segmentation volume |
 | `face` | View name: `medial`, `lateral`, `superior`, or `inferior` |
 | `plot_order` | Integer; 1 = drawn first (bottom of the stack), higher values = drawn on top |
-| `Hemisphere` | `L`, `R`, `V`, `B`, `BL`, or `BR` | -->
 
 !!! important "A note about hemisphere annotation"
     In the above table, 'L' and 'R' correspond to the left and right hemispheres, respectively.
@@ -427,38 +462,38 @@ Each CSV must contain the following columns:
 The composite reference image saved during Step 2 is a convenient guide: regions that appear to sit on top of others in the reference image should receive higher `plot_order` values for that view.
 Note that the ordering must be specified separately for each view, since a region that is anterior (and thus visible) in the lateral view may be posterior in the medial view.
 
-These CSV files should be placed in the atlas data directory alongside the SVG files for each hemisphere:
+These CSV files should be placed in the atlas data directory alongside the traced SVG files:
 
 ```bash
 # Python package file structure
 subcortex_visualization/
     data/
         My_Atlas/
-            - My_Atlas_both.svg
             - My_Atlas_both_ordering.csv
-            - My_Atlas_L.svg
             - My_Atlas_L_ordering.csv
-            - My_Atlas_R.svg
             - My_Atlas_R_ordering.csv
+            - My_Atlas_L_lateral.svg
+            - My_Atlas_L_medial.svg
+            ...
 
 # R package file structure
 subcortexVisualizationR/
     inst/
         extdata/
-            My_Atlas/
-            - My_Atlas_both.svg
-            - My_Atlas_both_ordering.csv
-            - My_Atlas_L.svg
-            - My_Atlas_L_ordering.csv
-            - My_Atlas_R.svg
-            - My_Atlas_R_ordering.csv
+            data/
+                My_Atlas/
+                    - My_Atlas_both_ordering.csv
+                    - My_Atlas_L_ordering.csv
+                    - My_Atlas_R_ordering.csv
+                    - My_Atlas_L_lateral.svg
+                    ...
 ```
 
 To get a sense of what these files look like with an atlas we've already implemented, here are the three region layering order CSVs for the Melbourne Subcortex Atlas (S1 resolution):
 
-* [Melbourne_S1_L_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1_L_ordering.csv)
-* [Melbourne_S1_R_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1_R_ordering.csv)
-* [Melbourne_S1_both_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1_both_ordering.csv)
+* [Melbourne_S1_L_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1/Melbourne_S1_L_ordering.csv)
+* [Melbourne_S1_R_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1/Melbourne_S1_R_ordering.csv)
+* [Melbourne_S1_both_ordering.csv](https://github.com/anniegbryant/subcortex_visualization/blob/main/subcortex_visualization/data/Melbourne_S1/Melbourne_S1_both_ordering.csv)
 
 ## Re-installing the package with the new atlas
 
@@ -480,6 +515,6 @@ And for R, run from R (in either the terminal or Rstudio):
 # Change to where you've cloned this repo
 setwd("/path/to/github/subcortex_visualization/subcortexVisualizationR")
 
-# TO reinstall the subcortexVisualizationR package
+# To reinstall the subcortexVisualizationR package
 remotes::install_local(".")
 ```

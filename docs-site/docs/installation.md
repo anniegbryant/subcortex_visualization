@@ -10,9 +10,11 @@
 |---------|---------|--------|
 | matplotlib | 3.10.1 | [PyPI](https://pypi.org/project/matplotlib/) |
 | numpy | 2.2.5 | [PyPI](https://pypi.org/project/numpy/) |
-| pandas | 2.2.3 | [PyPI](https://pypi.org/project/pandas/) |
+| pandas | 3.1.0 | [PyPI](https://pypi.org/project/pandas/) |
 | setuptools | 75.8.0 | [PyPI](https://pypi.org/project/setuptools/) |
 | svgpath2mpl | 1.0.0 | [PyPI](https://pypi.org/project/svgpath2mpl/) |
+| nibabel | 5.4.2 | [PyPI](https://pypi.org/project/nibabel/)
+| nilearn | 0.13.1 | [PyPI](https://pypi.org/project/nilearn/)
 
 ### Direct installation from PyPI
 

@@ -4,6 +4,35 @@ All notable changes to `subcortex_visualization` are documented here.
 
 ---
 
+## [1.3.4] — 2026-12-02
+
+This release makes it easier to add manually traced atlases, removes atlas-specific hard-coding for the Brainstem Navigator, and includes several bug fixes.
+
+**New features**
+
+- Automatic detection of how an atlas's vector graphics are stored: Atlases can now be stored either as one SVG per region in a `vectors/` subfolder (as produced by the semi-automated pipeline) or as one traced SVG per hemisphere and view (`{atlas}_{L|R}_{view}.svg`, as produced by the manual Inkscape pipeline), with regions identified by their `<title>` (`{region}_{view}_{hemisphere}`). The layout is detected from the files present, so manually traced atlases no longer need to be split into per-region files. Available in both Python and R.
+- Combined both-hemisphere SVGs (`{atlas}_both_superior.svg` / `{atlas}_both_inferior.svg`) are now optional for traced atlases; without them, superior/inferior views with `hemisphere='both'` are drawn as separate left and right panels.
+- `get_atlas_regions` now returns `(hemisphere_regions, midline_regions)` for any atlas with midline ('B') regions, and `parcel_segstats` automatically handles atlases stored as one NIfTI file per region, rather than both being specific to the Brainstem Navigator.
+- Python: `get_atlas_regions` and `parcel_segstats` can now be imported directly from the package (`from subcortex_visualization import get_atlas_regions, parcel_segstats`), alongside `plot_subcortical_data`.
+
+**Bug fixes**
+
+- R: Plotting the Brainstem Navigator with `hemisphere="both"` and only superior/inferior views previously produced blank panels; these views are now drawn correctly.
+- R: Region titles in traced SVGs are now found whether or not the file declares an `svg:` namespace prefix (previously, regions in SVGs from vector graphic editors other than Inkscape could silently fail to plot).
+- Python: `get_atlas_regions` now consistently returns NumPy arrays; with pandas ≥ 3.0, it previously returned pandas `StringArray` objects.
+- Python: Package dependencies (`numpy`, `pandas>=2.2`, `matplotlib`, `svgpath2mpl`, `nibabel`, `nilearn`) are now declared in `pyproject.toml` and installed automatically by `pip install`. Previous releases did not install any dependencies, and `nibabel` and `nilearn` (needed by `parcel_segstats`) were not listed anywhere. `nilearn` is now imported only when `parcel_segstats` is called, so importing the package stays fast.
+- Semi-automated pipeline: `call_automate_create_meshes_and_SVGs.sh` no longer repeats the atlas folder name in the input NIfTI and lookup paths, and its default colormap now matches `automate_create_meshes_and_SVGs.py`.
+
+**Other improvements**
+
+- Updated the manual pipeline guide (`adding_new_atlases/manual_pipeline_code/README.md`) and the custom segmentation page on the website to reflect the current file layout, the four supported views (medial, lateral, superior, inferior), the five-column lookup tables (including `seg_index`), and hemisphere codes for midline structures. Also fixed broken image and lookup-table links and added pointers to the semi-automated pipeline and `individual_volumes_to_mesh_mz3.py`.
+- Added a README for the semi-automated pipeline (`adding_new_atlases/semi_automated_pipeline_code/README.md`), and made the lookup-table column descriptions visible on the website.
+- Fixed incorrect Melbourne S3 and S4 region names in the atlas information pages, added the 7T Melbourne atlases to `atlas_info/README.md`, corrected author name typos (Bianciardi, Diedrichsen), and updated the citation to the *Aperture Neuro* publication.
+- Added Python and R tests for traced-atlas layout detection and plotting.
+- Updated the pinned pandas version in `requirements.txt` from 2.2.3 to 3.1.0, and set a minimum pandas version (`pandas>=2.2`) in `pyproject.toml`.
+
+---
+
 ## [1.3.3] — 2026-09-18
 
 This release adds a new feature, two bug fixes, and a substantial new test suite.

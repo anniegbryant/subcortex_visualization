@@ -39,7 +39,7 @@ argparse.add_argument('--atlas_name', type=str, default='Melbourne_S1', help='Na
 argparse.add_argument('--atlas_nii', type=str, default='Tian_Subcortex_S1_3T_1mm.nii.gz', help='Path to atlas NIfTI file')
 argparse.add_argument('--atlas_lookup_txt', type=str, default='Melbourne_S1_lookup.txt', help='Path to atlas lookup text file')
 argparse.add_argument('--atlas_output_data_path', type=str, default='Melbourne_S1', help='Directory to save intermediate data files')
-argparse.add_argument('--cmap', type=str, default='tab20', help='Matplotlib colormap name for coloring regions (e.g. "tab20", "plasma")')
+argparse.add_argument('--cmap', type=str, default='viridis', help='Matplotlib colormap name for coloring regions (e.g. "tab20", "viridis", "plasma")')
 argparse.add_argument('--zoom', type=float, default=2.5, help='Zoom level for rendering meshes')
 argparse.add_argument('--smooth_i', type=int, default=20, help='Number of iterations for mesh smoothing')
 argparse.add_argument('--smooth_f', type=float, default=0.7, help='Smoothing factor for mesh smoothing (0-1)')

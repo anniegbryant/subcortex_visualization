@@ -12,7 +12,8 @@ get_atlas_regions(atlas_name)
 \value{
 For most atlases: a character vector of region names ordered by segmentation index.
 For \code{"SUIT_cerebellar_lobule"}: a named list with \code{hemisphere_regions} and
-\code{vermis_regions}. For \code{"Brainstem_Navigator"}: a named list with
+\code{vermis_regions}. For atlases with midline regions (Hemisphere \code{"B"} in the
+ordering file, e.g. \code{"Brainstem_Navigator"}): a named list with
 \code{hemisphere_regions} and \code{midline_regions}.
 }
 \description{

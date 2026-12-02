@@ -18,7 +18,7 @@ Atlas name keyword: `Melbourne_S1`
 
 Region names: accumbens, amygdala, caudate, hippocampus, pallidum, putamen, thalamus_anterior, thalamus_posterior
 
-<img src="../docs-site/docs/images/Melbourne_S1_subcortical_atlas_info.png" width="90%">
+<img src="../docs-site/docs/images/Melbourne_S1_atlas_info.png" width="90%">
 
 ## Melbourne Subcortex Atlas (S2)
 
@@ -28,7 +28,7 @@ Atlas name keyword: `Melbourne_S2`
 
 Region names: accumbens_core, accumbens_shell, amygdala_lateral, amygdala_medial, caudate_anterior, caudate_posterior, hippocampus_anterior, hippocampus_posterior, pallidum_anterior, pallidum_posterior, putamen_anterior, putamen_posterior, thalamus_DA, thalamus_DP, thalamus_VA, thalamus_VP
 
-<img src="../docs-site/docs/images/Melbourne_S2_subcortical_atlas_info.png" width="90%">
+<img src="../docs-site/docs/images/Melbourne_S2_atlas_info.png" width="90%">
 
 ## Melbourne Subcortex Atlas (S3)
 
@@ -36,9 +36,9 @@ Reference: [Tian et al. *Nature Neuroscience* (2020)](https://www.nature.com/art
 
 Atlas name keyword: `Melbourne_S3`
 
-Region names: accumbens_core, accumbens_shell, amygdala_lateral, amygdala_medial, caudate_anterior, caudate_posterior, hippocampus_anterior, hippocampus_posterior, pallidum_anterior, pallidum_posterior, putamen_anterior, putamen_posterior, thalamus_DA, thalamus_DP, thalamus_VA, thalamus_VP
+Region names: hippocampus_head_med, hippocampus_head_lat, hippocampus_body,  hippocampus_tail, thalamus_VP_med, thalamus_VP_lat, thalamus_VA_inf, thalamus_VA_sup, thalamus_DA_med, thalamus_DA_lat, putamen_VA, putamen_DA, putamen_VP, putamen_DP, caudate_VA, caudate_DA, caudate_body, caudate_tail, amygdala_lat, amygdala_med, thalamus_DP, accumbens_shell, accumbens_core, GP_post, GP_ant
 
-<img src="../docs-site/docs/images/Melbourne_S3_subcortical_atlas_info.png" width="90%">
+<img src="../docs-site/docs/images/Melbourne_S3_atlas_info.png" width="90%">
 
 ## Melbourne Subcortex Atlas (S4)
 
@@ -46,9 +46,49 @@ Reference: [Tian et al. *Nature Neuroscience* (2020)](https://www.nature.com/art
 
 Atlas name keyword: `Melbourne_S4`
 
-Region names: accumbens_core, accumbens_shell, amygdala_lateral, amygdala_medial, caudate_anterior, caudate_posterior, hippocampus_anterior, hippocampus_posterior, pallidum_anterior, pallidum_posterior, putamen_anterior, putamen_posterior, thalamus_DA, thalamus_DP, thalamus_VA, thalamus_VP
+Region names: hippocampus_head_med_1, hippocampus_head_med_2, thalamus_VA_inf_post, thalamus_VA_inf_ant, hippocampus_head_lat, hippocampus_body, hippocampus_tail, thalamus_VP_med, thalamus_VP_lat, thalamus_VA_sup, thalamus_DA_med, thalamus_DA_lat, putamen_VA, putamen_DA, putamen_VP, putamen_DP, caudate_VA, caudate_DA, caudate_body, caudate_tail, amygdala_lat, amygdala_med, thalamus_DP, accumbens_shell, accumbens_core, GP_post, GP_ant
 
-<img src="../docs-site/docs/images/Melbourne_S4_subcortical_atlas_info.png" width="90%">
+<img src="../docs-site/docs/images/Melbourne_S4_atlas_info.png" width="90%">
+
+## Melbourne Subcortex Atlas (S1), 7T version
+
+Reference: [Tian et al. *Nature Neuroscience* (2020)](https://www.nature.com/articles/s41593-020-00711-6).
+
+Atlas name keyword: `Melbourne_S1_7T`
+
+Region names: accumbens, amygdala, caudate, hippocampus, pallidum, putamen, thalamus_anterior, thalamus_posterior
+
+<img src="../docs-site/docs/images/Melbourne_S1_7T_atlas_info.png" width="90%">
+
+## Melbourne Subcortex Atlas (S2), 7T version
+
+Reference: [Tian et al. *Nature Neuroscience* (2020)](https://www.nature.com/articles/s41593-020-00711-6).
+
+Atlas name keyword: `Melbourne_S2_7T`
+
+Region names: hippocampus_tail, hippocampus_body, hippocampus_head, amygdala_lateral, amygdala_medial, thalamus_DP, thalamus_VP, thalamus_VA, thalamus_DA, accumbens_shell, accumbens_core, pallidum_posterior, pallidum_anterior, putamen_anterior, putamen_posterior, caudate_anterior, caudate_posterior
+
+<img src="../docs-site/docs/images/Melbourne_S2_7T_atlas_info.png" width="90%">
+
+## Melbourne Subcortex Atlas (S3), 7T version
+
+Reference: [Tian et al. *Nature Neuroscience* (2020)](https://www.nature.com/articles/s41593-020-00711-6).
+
+Atlas name keyword: `Melbourne_S3_7T`
+
+Region names: hippocampus_head_med, hippocampus_head_lat, hippocampus_body_med, hippocampus_body_lat, amygdala_SM, amygdala_CL, thalamus_DPl, thalamus_DPm, thalamus_VPm, thalamus_VPl, thalamus_VAi, thalamus_VAs, thalamus_DAm, thalamus_DAl, putamen_VA, putamen_DA, putamen_VP, putamen_DP, caudate_VA, caudate_DA, hippocampus_tail, amygdala_lat, GP_ant, GP_post, accumbens_shell, accumbens_core, caudate_post
+
+<img src="../docs-site/docs/images/Melbourne_S3_7T_atlas_info.png" width="90%">
+
+## Melbourne Subcortex Atlas (S4), 7T version
+
+Reference: [Tian et al. *Nature Neuroscience* (2020)](https://www.nature.com/articles/s41593-020-00711-6).
+
+Atlas name keyword: `Melbourne_S4_7T`
+
+Region names: hippocampus_head_med_1, hippocampus_head_med_2, hippocampus_head_lat_1, hippocampus_head_lat_2, thalamus_VAip, thalamus_VAia, caudate_DAi, caudate_DAs, hippocampus_body_med, hippocampus_body_lat, amygdala_SM, amygdala_CL, thalamus_DPl, thalamus_DPm, thalamus_VPm, thalamus_VPl, thalamus_VAs, thalamus_DAm, thalamus_DAl, putamen_VA, putamen_DA, putamen_VP, putamen_DP, caudate_VA, hippocampus_tail, amygdala_lat, GP_post, GP_ant, accumbens_shell, accumbens_core, caudate_post
+
+<img src="../docs-site/docs/images/Melbourne_S4_7T_atlas_info.png" width="90%">
 
 ## AICHA subcortical atlas
 
@@ -88,7 +128,7 @@ Atlas name keyword: `Thalamus_HCP`
 
 Region names: Anterior, Central_Lateral-Lateral_Posterior-Medial_Pulvinar, Medio_Dorsal, Pulvinar, Ventral_Anterior, Ventral_Latero_Dorsal, Ventral_Latero_Ventral
 
-<img src="../docs-site/docs/images/Thalamus_Nuclei_HCP_subcortex_atlas_info.png" width="90%">
+<img src="../docs-site/docs/images/Thalamus_Nuclei_HCP_atlas_info.png" width="90%">
 
 ## Thalamus Nuclei (THOMAS) atlas
 
@@ -102,7 +142,7 @@ Region names: AV, VA, VLa, VLp, VPl, Pul, LGN, MGN, CM, MD, Hb
 
 ## Brainstem Navigator atlas
 
-Reference: [Biancardi et al. *Brain Connectivity* (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4684653/)
+Reference: [Bianciardi et al. *Brain Connectivity* (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4684653/)
 
 Region names: CLi_RLi, CnF, DR, IC, ION, LC, LDTg_CGPn, LPB, MiTg_PBG, MnR, MPB, PAG, PCRtA, PMnR, PnO_PnC, PTg, RMg, RN1, RN2, ROb, RPa, SC, SN1, SN2, SOC, SubC, Ve, VSM, VTA_PBP, iMRtl, iMRtm, isRt, mRta, mRtd, mRtl, sMRtl, sMRtm     
 
@@ -110,7 +150,7 @@ Region names: CLi_RLi, CnF, DR, IC, ION, LC, LDTg_CGPn, LPB, MiTg_PBG, MnR, MPB,
 
 ## SUIT cerebellar atlas
 
-Reference: [Diedrichson. *NeuroImage* (2006)](https://doi.org/10.1016/j.neuroimage.2006.05.056).
+Reference: [Diedrichsen. *NeuroImage* (2006)](https://doi.org/10.1016/j.neuroimage.2006.05.056).
 
 Atlas name keyword: `SUIT_cerebellar_lobule`
 

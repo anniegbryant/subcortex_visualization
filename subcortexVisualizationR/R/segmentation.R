@@ -75,9 +75,14 @@ parcel_segstats <- function(input_vol, atlas_space='MNI152NLin6Asym',
   # Iterate over user-specified atlas(es)
   for (this_atlas in atlas) {
     
-    if (this_atlas == 'Brainstem_Navigator') {
+    # Atlases are stored either as one labelled volume ('{atlas}.nii.gz' or '{atlas}_subcortex.nii.gz')
+    # or as one binary NIfTI file per ROI (e.g., Brainstem_Navigator); detect which from the files present
+    atlas_dir <- system.file("extdata", "atlases", atlas_space, this_atlas, package="subcortexVisualizationR")
+    one_file_per_roi <- atlas_dir != "" &&
+      !any(list.files(atlas_dir) %in% paste0(this_atlas, c(".nii.gz", "_subcortex.nii.gz")))
+
+    if (one_file_per_roi) {
       # One NIFTI file per ROI — discover all .nii.gz files in the atlas directory
-      atlas_dir <- system.file("extdata", "atlases", atlas_space, this_atlas, package="subcortexVisualizationR")
       nifti_files <- sort(list.files(atlas_dir, pattern="\\.nii\\.gz$", full.names=TRUE))
       
       for (roi_idx in seq_along(nifti_files)) {

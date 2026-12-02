@@ -16,6 +16,8 @@ from subcortex_visualization.plotting import (
     _normalise_hemi,
     _prep_data,
     _get_region_color,
+    _detect_svg_layout,
+    _plot_helper,
 )
 
 
@@ -342,3 +344,96 @@ class TestGetRegionColor:
             subcortex_data=None, line_thickness='missing_col',
         )
         assert thickness == pytest.approx(1.5, abs=1e-3)
+
+
+
+# ---------------------------------------------------------------------------
+# Composite (manually traced) atlas layout: detection and plotting
+# ---------------------------------------------------------------------------
+
+def _write_composite_svg(path, titles):
+    """Write a minimal traced SVG with one titled square <path> per title."""
+    paths = "".join(
+        f'<path d="M {10 + 20 * i},10 L {25 + 20 * i},10 L {25 + 20 * i},25 Z"><title>{t}</title></path>'
+        for i, t in enumerate(titles)
+    )
+    path.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">{paths}</svg>'
+    )
+
+
+@pytest.fixture
+def composite_atlas(tmp_path):
+    """A two-region custom atlas traced per hemisphere and view, with no '_both_' SVGs."""
+    atlas = 'My_Traced_Atlas'
+    for hemi in ['L', 'R']:
+        for view in ['medial', 'lateral', 'superior', 'inferior']:
+            _write_composite_svg(tmp_path / f"{atlas}_{hemi}_{view}.svg",
+                                 [f"regionA_{view}_{hemi}", f"regionB_{view}_{hemi}"])
+    ordering = pd.DataFrame([
+        {'region': r, 'Hemisphere': h, 'seg_index': i, 'face': v, 'plot_order': i}
+        for h in ['L', 'R']
+        for v in ['medial', 'lateral', 'superior', 'inferior']
+        for i, r in enumerate(['regionA', 'regionB'], start=1)
+    ])
+    return atlas, tmp_path, ordering
+
+
+def _plot_composite(atlas, path, ordering, hemisphere, views):
+    prepped, color_lookup, _, _ = _prep_data(ordering, value_column='value',
+                                             subcortex_data=None, cmap=mcolors.ListedColormap(['red', 'blue']))
+    fig, axes = _plot_helper(prepped, path, atlas=atlas, hemisphere=hemisphere,
+                             views=views, color_lookup=color_lookup)
+    return [ax for ax in axes.flat if ax.get_visible()]
+
+
+class TestDetectSvgLayout:
+
+    def test_composite_detected_from_traced_svgs(self, composite_atlas):
+        atlas, path, _ = composite_atlas
+        assert _detect_svg_layout(atlas, path) == 'composite'
+
+    def test_vectors_dir_means_individual(self, tmp_path):
+        (tmp_path / 'vectors').mkdir()
+        assert _detect_svg_layout('Any_Atlas', tmp_path) == 'individual'
+
+    def test_vectors_dir_takes_precedence(self, composite_atlas):
+        atlas, path, _ = composite_atlas
+        (path / 'vectors').mkdir()
+        assert _detect_svg_layout(atlas, path) == 'individual'
+
+    def test_svgs_for_other_atlas_name_not_detected(self, composite_atlas):
+        _, path, _ = composite_atlas
+        with pytest.raises(FileNotFoundError, match='No vector graphics found'):
+            _detect_svg_layout('Different_Atlas', path)
+
+    def test_empty_dir_raises(self, tmp_path):
+        with pytest.raises(FileNotFoundError):
+            _detect_svg_layout('Any_Atlas', tmp_path)
+
+
+class TestPlotHelperComposite:
+
+    def test_regions_matched_by_title(self, composite_atlas):
+        atlas, path, ordering = composite_atlas
+        axes = _plot_composite(atlas, path, ordering, 'L', ['medial', 'lateral'])
+        assert len(axes) == 2
+        assert all(len(ax.patches) == 2 for ax in axes)
+
+    def test_both_without_combined_svg_falls_back_to_L_and_R_panels(self, composite_atlas):
+        atlas, path, ordering = composite_atlas
+        axes = _plot_composite(atlas, path, ordering, 'both',
+                               ['medial', 'lateral', 'superior', 'inferior'])
+        # 4 medial/lateral panels + L/R superior + L/R inferior
+        assert len(axes) == 8
+        assert all(len(ax.patches) == 2 for ax in axes)
+
+    def test_both_uses_combined_svg_when_present(self, composite_atlas):
+        atlas, path, ordering = composite_atlas
+        _write_composite_svg(path / f"{atlas}_both_superior.svg",
+                             ["regionA_superior_L", "regionB_superior_L",
+                              "regionA_superior_R", "regionB_superior_R"])
+        axes = _plot_composite(atlas, path, ordering, 'both', ['superior', 'inferior'])
+        # one combined superior panel + separate R/L inferior panels
+        assert len(axes) == 3
+        assert sorted(len(ax.patches) for ax in axes) == [2, 2, 4]

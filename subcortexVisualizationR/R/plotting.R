@@ -319,25 +319,56 @@
 }
 
 
-#     Hybrid plot helper for atlases like the Brainstem Navigator that have some midline (bilateral) regions.
+# Determine how an atlas's vector graphics are stored, based on the files present:
+#   - "individual": a vectors/ subdirectory with one SVG per region/hemisphere/view
+#     ({region}_{H}_{view}.svg)
+#   - "composite": one traced SVG per hemisphere and view ({atlas}_{L|R|both}_{view}.svg),
+#     with each region's <path> identified by a <title> of {region}_{view}_{H}
+# If both are present, "individual" takes precedence. Errors if neither is found.
+.detect_svg_layout <- function(atlas, data_dir) {
+  if (dir.exists(file.path(data_dir, "vectors"))) return("individual")
+
+  composite_names <- as.vector(outer(
+    c("L", "R", "both"), c("medial", "lateral", "superior", "inferior"),
+    function(h, v) paste0(atlas, "_", h, "_", v, ".svg")
+  ))
+  if (any(list.files(data_dir) %in% composite_names)) return("composite")
+
+  stop(sprintf(paste0(
+    "No vector graphics found for atlas '%s' in %s. Expected either a 'vectors/' subdirectory ",
+    "with one SVG per region (named '{region}_{L|R}_{view}.svg'), or one traced SVG per ",
+    "hemisphere and view (named '%s_{L|R}_{view}.svg')."), atlas, data_dir, atlas))
+}
+
+
+# Read polygon data for "composite" atlases, where all regions for a given hemisphere and
+# view are traced in one SVG and each region's <path> is identified by its <title>
+# (format: {region}_{view}_{hemisphere}). This is the layout produced by the manual tracing
+# pipeline (e.g., the Brainstem Navigator atlas), and handles midline (bilateral) regions.
 # SVG naming conventions handled here:
-#   - medial / lateral views --> individual files: Brainstem_Navigator_{H}_{view}.svg
-#   - superior / inferior views (hemisphere="both") --> combined file: Brainstem_Navigator_both_{view}.svg
-#   - superior / inferior views (hemisphere="L"/"R") --> individual files: Brainstem_Navigator_{H}_{view}.svg
-# This method is designed for Brainstem_Navigator but could be used for any atlas that uses the same SVG structure and title convention.
+#   - medial / lateral views --> per-hemisphere files: {atlas}_{H}_{view}.svg
+#   - superior / inferior views (hemisphere="both") --> combined file {atlas}_both_{view}.svg
+#     if present; otherwise the per-hemisphere files are drawn as separate L and R panels
+#   - superior / inferior views (hemisphere="L"/"R") --> per-hemisphere files: {atlas}_{H}_{view}.svg
 .read_atlas_data <- function(atlas_ordering, atlas, data_dir, views, hemisphere) {
   LM_VIEWS     <- c("medial", "lateral")
   SI_VIEWS     <- c("superior", "inferior")
   
   if (hemisphere == "both") {
-    # The Brainstem_Navigator atlas uses the same SVG files for both
-    # hemispheres, so we load all four LM views and filter them by
-    # the requested views. For SI views, it uses combined SVGs for both
-    # hemispheres (both_superior.svg, both_inferior.svg), so we override
-    # the per-hemisphere SI panels below to load those instead.
+    # Load all four LM views (per hemisphere) and filter them by the requested views.
+    # For SI views, use the combined SVG for both hemispheres ({atlas}_both_{view}.svg)
+    # when it exists; otherwise fall back to separate L and R panels.
     ordered_lm <- list(c("L","medial"), c("L","lateral"), c("R","lateral"), c("R","medial"))
     lm_panels  <- ordered_lm[sapply(ordered_lm, `[[`, 2) %in% views]
-    si_panels  <- lapply(SI_VIEWS[SI_VIEWS %in% views], function(v) c("both", v))
+    si_panels  <- unlist(lapply(SI_VIEWS[SI_VIEWS %in% views], function(v) {
+      if (file.exists(file.path(data_dir, paste0(atlas, "_both_", v, ".svg")))) {
+        list(c("both", v))
+      } else if (v == "superior") {
+        list(c("L", v), c("R", v))
+      } else {
+        list(c("R", v), c("L", v))
+      }
+    }), recursive = FALSE)
   } else {
     ORDERED_LM <- list(c("L","medial"), c("L","lateral"), c("R","lateral"), c("R","medial"))
     lm_panels  <- ORDERED_LM[sapply(ORDERED_LM, function(p) p[[1]] == hemisphere && p[[2]] %in% views)]
@@ -346,7 +377,7 @@
   
   .read_one_SVG <- function(svg_file, df_panel) {
     if (!file.exists(svg_file)) {
-      warning(paste("Brainstem SVG not found:", svg_file))
+      warning(paste("Atlas SVG not found:", svg_file))
       return(NULL)
     }
     
@@ -357,13 +388,14 @@
     if (is.null(svg_df) || nrow(svg_df) == 0) return(NULL)
     
     svg_xml  <- xml2::read_xml(svg_file)
-    ns       <- xml2::xml_ns(svg_xml)
-    paths_xml <- xml2::xml_find_all(svg_xml, ".//svg:path", ns)
+    # Match by local name so files work whether or not they declare an 'svg:' namespace prefix
+    # (Inkscape does; other editors and plain SVGs usually only set the default namespace)
+    paths_xml <- xml2::xml_find_all(svg_xml, ".//*[local-name()='path']")
     
     path_lookup <- data.frame(
       elem_idx  = seq_along(paths_xml),
       svg_title = vapply(paths_xml, function(p) {
-        t <- xml2::xml_find_first(p, "./svg:title", ns)
+        t <- xml2::xml_find_first(p, "./*[local-name()='title']")
         if (inherits(t, "xml_missing")) NA_character_ else xml2::xml_text(t)
       }, character(1)),
       stringsAsFactors = FALSE
@@ -504,7 +536,7 @@
 # Multi-panel assembly helper
 # ---------------------------------------------------------------------------
 
-# Arrange multiple view panels (individual atlas or Brainstem_Navigator) into a patchwork.
+# Arrange multiple view panels (individual or composite atlas) into a patchwork.
 .assemble_panels <- function(atlas_paths, hemisphere, views,
                              atlas_type = "individual", fill_scale,
                              fill_alpha, line_color, fill_by_significance,
@@ -533,13 +565,19 @@
   
   lm_panels  <- all_panels[sapply(all_panels, function(p) p[[2]] %in% LM_VIEWS)]
   
-  # "combined" atlas (e.g., Brainstem_Navigator): superior/inferior with hemisphere="both" uses a single combined SVG
-  # (both_superior/inferior.svg) stored under panel_hemi="both", so override the
-  # per-hemisphere si_panels produced by BOTH_ORDER above.
+  si_panels  <- all_panels[sapply(all_panels, function(p) p[[2]] %in% SI_VIEWS)]
+
+  # "combined" (composite) atlas: superior/inferior with hemisphere="both" uses a single combined SVG
+  # ({atlas}_both_{view}.svg) stored under panel_hemi="both" when one exists for that view, so
+  # override the per-hemisphere si_panels produced by BOTH_ORDER above for those views.
   if (atlas_type == "combined" && hemisphere == "both") {
-    si_panels <- lapply(SI_VIEWS[SI_VIEWS %in% views], function(v) c("both", v))
-  } else {
-    si_panels <- all_panels[sapply(all_panels, function(p) p[[2]] %in% SI_VIEWS)]
+    si_panels <- unlist(lapply(SI_VIEWS[SI_VIEWS %in% views], function(v) {
+      if (!is.null(atlas_paths) && any(atlas_paths$panel_hemi == "both" & atlas_paths$view == v)) {
+        list(c("both", v))
+      } else {
+        Filter(function(p) p[[2]] == v, si_panels)
+      }
+    }), recursive = FALSE)
   }
   
   has_lm     <- length(lm_panels) > 0
@@ -585,7 +623,7 @@
     top_row / bot_row
   } else {
     patchwork::wrap_plots(
-      lapply(all_panels, function(p) make_one_panel(p[[1]], p[[2]])),
+      lapply(c(lm_panels, si_panels), function(p) make_one_panel(p[[1]], p[[2]])),
       nrow = 1
     )
   }
@@ -777,7 +815,10 @@ plot_subcortical_data <- function(subcortex_data      = NULL,
                                      fill_alpha = fill_alpha, nonsig_fill_alpha = nonsig_fill_alpha,
                                      line_color = line_color, line_thickness_per_region = line_thickness_per_region)
     
-  } else if (atlas == "Brainstem_Navigator") {
+  } else if (.detect_svg_layout(
+      atlas, system.file("extdata", "data", atlas, package = "subcortexVisualizationR")) == "composite") {
+    # Composite atlases: all regions traced in one SVG per hemisphere/view, identified by <title>
+    # (e.g., Brainstem_Navigator, or any manually traced atlas)
     data_dir    <- system.file("extdata", "data", atlas, package = "subcortexVisualizationR")
     atlas_paths <- .read_atlas_data(atlas_ordering, atlas, data_dir, views, hemisphere)
     final_plot  <- .assemble_panels(

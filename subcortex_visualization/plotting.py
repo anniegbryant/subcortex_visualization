@@ -630,28 +630,84 @@ def _plot_helper_cerebellum(atlas_ordering, paths, value_column='value', hemisph
     return fig, ax
 
 
-def _plot_helper(atlas_ordering, atlas_data_path, value_column='value',
+_SVG_VIEWS = ('medial', 'lateral', 'superior', 'inferior')
+
+
+def _composite_svg_name(atlas, hemi, view):
+    """File name of a composite (all-regions-in-one) SVG for one hemisphere/view."""
+    return f"{atlas}_{hemi}_{view}.svg"
+
+
+def _detect_svg_layout(atlas, atlas_data_path):
+    """
+    Determine how an atlas's vector graphics are stored, based on the files present.
+
+    Parameters
+    ----------
+    atlas : str
+        Atlas name (also the prefix of any composite SVG files).
+
+    atlas_data_path : pathlib.Path or importlib.resources.abc.Traversable
+        Directory holding the atlas's ordering CSVs and SVGs.
+
+    Returns
+    -------
+    str
+        'individual' if the atlas has a ``vectors/`` subdirectory with one SVG per
+        region/hemisphere/view (``{region}_{H}_{view}.svg``), or 'composite' if it has
+        one traced SVG per hemisphere and view (``{atlas}_{L|R|both}_{view}.svg``) in which
+        each region's ``<path>`` is identified by a ``<title>`` of ``{region}_{view}_{H}``.
+        If both layouts are present, 'individual' takes precedence.
+
+    Raises
+    ------
+    FileNotFoundError
+        If neither layout is found.
+    """
+    if atlas_data_path.joinpath('vectors').is_dir():
+        return 'individual'
+
+    composite_names = {_composite_svg_name(atlas, h, v)
+                       for h in ('L', 'R', 'both') for v in _SVG_VIEWS}
+    if any(f.name in composite_names for f in atlas_data_path.iterdir()):
+        return 'composite'
+
+    raise FileNotFoundError(
+        f"No vector graphics found for atlas '{atlas}' in {atlas_data_path}. Expected either "
+        f"a 'vectors/' subdirectory with one SVG per region (named '{{region}}_{{L|R}}_{{view}}.svg'), "
+        f"or one traced SVG per hemisphere and view (named '{atlas}_{{L|R}}_{{view}}.svg')."
+    )
+
+
+def _plot_helper(atlas_ordering, atlas_data_path, atlas, value_column='value',
                           hemisphere='L', subcortex_data=None,
-                          views=['medial', 'lateral'], color_lookup=None, 
+                          views=['medial', 'lateral'], color_lookup=None,
                           cmap=None, NA_fill="#cccccc", fill_alpha=1.0,
                           fill_by_significance=False, nonsig_fill_alpha=0.5,
                           norm=None, line_color='black', line_thickness=1.5):
     """
-    Hybrid plot helper for atlases like the Brainstem Navigator that have some midline (bilateral) regions.
+    Plot helper for 'composite' atlases, where all regions for a given hemisphere and view are
+    traced in one SVG and each region's <path> is identified by its <title>
+    (format: {region}_{view}_{hemisphere}). This is the layout produced by the manual tracing
+    pipeline (e.g., the Brainstem Navigator atlas), and handles midline (bilateral) regions.
 
     SVG naming conventions handled here:
-      - medial / lateral views --> individual files: Brainstem_Navigator_{H}_{view}.svg
-      - superior / inferior views (hemisphere='both') --> combined file: Brainstem_Navigator_both_{view}.svg
-      - superior / inferior views (hemisphere='L'/'R') --> individual files: Brainstem_Navigator_{H}_{view}.svg
+      - medial / lateral views --> per-hemisphere files: {atlas}_{H}_{view}.svg
+      - superior / inferior views (hemisphere='both') --> combined file {atlas}_both_{view}.svg
+        if present; otherwise the per-hemisphere files are drawn as separate L and R panels
+      - superior / inferior views (hemisphere='L'/'R') --> per-hemisphere files: {atlas}_{H}_{view}.svg
 
     Parameters
     ----------
-    
+
     atlas_ordering : pandas.DataFrame
         DataFrame containing the atlas ordering information.
 
     atlas_data_path : pathlib.Path
         Path to the directory containing the SVG files for the atlas.
+
+    atlas : str
+        Atlas name, used as the prefix of the SVG file names.
 
     value_column : str, default='value'
         The name of the column in `atlas_ordering` that contains the values to be visualized.
@@ -714,8 +770,16 @@ def _plot_helper(atlas_ordering, atlas_data_path, value_column='value',
         lm_panels = [('L', 'medial'), ('L', 'lateral'), ('R', 'lateral'), ('R', 'medial')]
         lm_panels = [(h, v) for h, v in lm_panels if v in views]
 
-        # superior/inferior → one "both" SVG per view, rendered as a single panel
-        si_panels = [('both', v) for v in SUP_INF_VIEWS if v in views]
+        # superior/inferior → one "both" SVG per view, rendered as a single panel, if available;
+        # otherwise fall back to separate L and R panels (same order as the per-region layout)
+        si_panels = []
+        for v in SUP_INF_VIEWS:
+            if v not in views:
+                continue
+            if atlas_data_path.joinpath(_composite_svg_name(atlas, 'both', v)).is_file():
+                si_panels.append(('both', v))
+            else:
+                si_panels.extend([('L', v), ('R', v)] if v == 'superior' else [('R', v), ('L', v)])
 
     else:  # 'L' or 'R'
         # Enforce (medial, lateral) order for L and (lateral, medial) order for R
@@ -848,7 +912,7 @@ def _plot_helper(atlas_ordering, atlas_data_path, value_column='value',
     # ------------------------------------------------------------------
     def _svg_filename(h, view):
         """Return the full path to the SVG for a given hemisphere/view combination."""
-        return str(atlas_data_path / f"Brainstem_Navigator_{h}_{view}.svg")
+        return str(atlas_data_path / _composite_svg_name(atlas, h, view))
 
     for col_idx, (panel_hemi, view) in enumerate(lm_panels):
         ax = axes[0, col_idx]
@@ -871,7 +935,7 @@ def _plot_helper(atlas_ordering, atlas_data_path, value_column='value',
     for col_idx, (panel_hemi, view) in enumerate(si_panels):
         ax = axes[row_idx, col_idx]
 
-        if hemisphere == 'both':
+        if panel_hemi == 'both':
             # Use the combined "both" SVG; keep all rows (both hemispheres)
             df_panel = (atlas_ordering
                         .loc[atlas_ordering['face'] == view]
@@ -1315,11 +1379,16 @@ def plot_subcortical_data(subcortex_data=None, atlas='aseg_subcortex', value_col
 
     # Generate plot
 
-    # Case 1: Brainstem_Navigator atlas, where all regions are included in the same SVG for each hemisphere/view
-    if atlas == 'Brainstem_Navigator':
+    # Work out how this atlas's vector graphics are stored (SUIT has its own single-SVG layout)
+    svg_layout = None if atlas == 'SUIT_cerebellar_lobule' else _detect_svg_layout(atlas, atlas_data_path)
+
+    # Case 1: composite atlases, where all regions are traced in the same SVG for each hemisphere/view
+    # and identified by their <title> (e.g., Brainstem_Navigator, or any manually traced atlas)
+    if svg_layout == 'composite':
         fig, axes = _plot_helper(
-            atlas_ordering, 
+            atlas_ordering,
             atlas_data_path,
+            atlas=atlas,
             value_column=value_column,
             hemisphere=hemisphere,
             subcortex_data=subcortex_data,
@@ -1379,7 +1448,7 @@ def plot_subcortical_data(subcortex_data=None, atlas='aseg_subcortex', value_col
         flat_axes      = [ax]
         is_multi_panel = False
         
-    # For all other atlases
+    # Case 3: per-region atlases, with one SVG per region/hemisphere/view in vectors/
     else:
         svg_dir=f'{atlas_data_path}/vectors/'
         

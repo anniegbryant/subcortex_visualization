@@ -3,9 +3,8 @@ import os
 import numpy as np
 import pandas as pd
 
-# neuromaps imports
+# Neuroimaging imports (nilearn is imported inside parcel_segstats, since it is slow to import)
 import nibabel as nib
-from nilearn.image import resample_img
 
 # Files 
 from importlib.resources import files
@@ -60,6 +59,8 @@ def parcel_segstats(input_vol, atlas_space='MNI152NLin6Asym',
     -----
     - Users should ensure that the input volume is in the same standard space as the atlas specified by `atlas_space` to avoid issues with affine and spatial dimension mismatches. If resampling is necessary, users must specify an interpolation method.
     """
+    from nilearn.image import resample_img
+
 
     if isinstance(atlas, str):
         atlas = [atlas]
@@ -81,9 +82,15 @@ def parcel_segstats(input_vol, atlas_space='MNI152NLin6Asym',
     # Iterate over user-specified atlas(es)
     for this_atlas in atlas:
 
-        if this_atlas == 'Brainstem_Navigator':
+        # Atlases are stored either as one labelled volume ('{atlas}.nii.gz' or '{atlas}_subcortex.nii.gz')
+        # or as one binary NIfTI file per ROI (e.g., Brainstem_Navigator); detect which from the files present
+        atlas_dir = files("subcortex_visualization.atlases").joinpath(f"{atlas_space}/{this_atlas}")
+        single_volume_names = {f"{this_atlas}.nii.gz", f"{this_atlas}_subcortex.nii.gz"}
+        one_file_per_roi = (atlas_dir.is_dir() and
+                            not any(f.name in single_volume_names for f in atlas_dir.iterdir()))
+
+        if one_file_per_roi:
             # One NIFTI file per ROI — discover all .nii.gz files in the atlas directory
-            atlas_dir = files("subcortex_visualization.atlases").joinpath(f"{atlas_space}/{this_atlas}")
             nifti_files = sorted([f for f in atlas_dir.iterdir() if f.name.endswith('.nii.gz')])
 
             for roi_idx, nifti_path in enumerate(nifti_files):

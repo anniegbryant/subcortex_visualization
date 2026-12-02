@@ -122,4 +122,4 @@ get_atlas_regions(atlas_name)
 
 For most atlases: a character vector of region names ordered by segmentation index.
 For `'SUIT_cerebellar_lobule'`: a named list with `hemisphere_regions` and `vermis_regions`.
-For `'Brainstem_Navigator'`: a named list with `hemisphere_regions` and `midline_regions`.
+For any atlas containing regions with hemisphere 'B' (e.g., `'Brainstem_Navigator'`): a named list with `hemisphere_regions` and `midline_regions`.

@@ -1,6 +1,6 @@
 # subcortex_visualization: A toolbox for custom data visualization in the subcortex and cerebellum
 
-[![DOI:10.64898/2026.01.23.699785](http://img.shields.io/badge/DOI-10.1101/2021.01.08.425840-B31B1B.svg)](https://doi.org/10.64898/2026.01.23.699785)
+[![10.52294/001c.165884](http://img.shields.io/badge/DOI-10.52294/001c.165884-B31B1B.svg)](https://doi.org/10.52294/001c.165884)
 
 This package (implemented in Python and R) currently includes the following sixteen subcortical and cerebellar atlases for data visualization in two-dimensional vector graphics:
 
@@ -90,9 +90,11 @@ remotes::install_github("anniegbryant/subcortex_visualization", subdir = "subcor
 
 ### ❗️ Quick start
 
-Running the code below (in either Python or R) will produce an image of the left subcortex in the `aseg_subcortex` atlas (the default), each region colored by its index, with the viridis color scheme:
+Running the code below (in either Python or R) will produce an image of the left subcortex in the `Melbourne_S1` atlas, each region colored by its index, with the viridis color scheme:
 
 ```python
+from subcortex_visualization import plot_subcortical_data
+
 plot_subcortical_data(hemisphere='L', fill_title="Subcortical region index", atlas='Melbourne_S1')
 ```
 
@@ -123,10 +125,10 @@ The core plotting function in both Python and R is `plot_subcortical_data`, whic
 | `subcortex_data` | `None` / `NULL` | Optional dataframe with columns `region`, `Hemisphere`, and `value_column`. If omitted, regions are colored by index. |
 | `atlas` | `'aseg_subcortex'` | Atlas name (see full list below). |
 | `value_column` | `'value'` | Column in `subcortex_data` to visualize. |
-| `hemisphere` | `'L'` | `'L'`, `'R'`, `'V'`, or `'B'`. |
+| `hemisphere` | `'L'` | `'L'`, `'R'`, `'both'`. |
 | `views` | `['medial', 'lateral']` | Which faces to show. Options: `'medial'`, `'lateral'`, `'superior'`, `'inferior'`. Not applicable to SUIT. |
 | `line_color` | `'black'` | Outline color for each region. |
-| `line_thickness` | `0.5` | Outline thickness, or a column name in `subcortex_data` for per-region thickness. |
+| `line_thickness` | `1.5` (`0.5` in R) | Outline thickness, or a column name in `subcortex_data` for per-region thickness. |
 | `cmap` | `'viridis'` | Colormap name, a `matplotlib.colors.Colormap`, or (in R) a vector of hex colors or palette function. |
 | `NA_fill` | `'#cccccc'` | Fill color for regions with missing data. |
 | `fill_alpha` | `1.0` | Region opacity (0–1). |
@@ -137,6 +139,9 @@ The core plotting function in both Python and R is `plot_subcortical_data`, whic
 | `show_legend` | `True` / `TRUE` | Whether to display the colorbar/legend. |
 | `fill_title` | `'values'` | Colorbar label. |
 | `fontsize` | `12` | Font size for figure text. |
+| `plot_title` (Python-only) | `None` | Title for the plot. |
+| `show_figure` (Python-only) | `True` | Whether figure should be displayed using `plt.show()`. |
+| `ax` (Python-only) | `None` | Axes object to plot on, if applicable. |
 
 Two additional utility functions are also available.
 Check out the full [Python API](https://anniegbryant.github.io/subcortex_visualization/python_api/) or [R API](https://anniegbryant.github.io/subcortex_visualization/R_api/) reference:
@@ -147,8 +152,10 @@ Check out the full [Python API](https://anniegbryant.github.io/subcortex_visuali
 Here's an example in Python for plotting both hemispheres with data randomly sampled from a normal distribution, using a blue–white–red diverging colormap centered at zero:
 
 ```python
+from subcortex_visualization import plot_subcortical_data, get_atlas_regions
 import matplotlib.colors as mcolors
 import numpy as np
+import pandas as pd
 
 np.random.seed(127)
 
@@ -197,7 +204,7 @@ The following subcortical and cerebellar atlases are currently supported with mo
 
 ## 💡 Want to generate your own mesh and/or parcellation?
 
-<img src="docs-site/docs/images/custom_vector_method.png" width="805%">
+<img src="docs-site/docs/images/custom_vector_method.png" width="85%">
 
 This package provides sixteen subcortical, thalamic, and cerebellar atlases as a starting point.
 The workflow can readily be extended to your favorite segmentation atlas, though!
@@ -226,13 +233,15 @@ We're also very grateful for ongoing contributions from members of the GitHub co
  
 📜 Wu et al. (2026) *NeuroImage*: https://www.sciencedirect.com/science/article/pii/S1053811926000315
 
-📜 Lawn et al. (2026) *bioRxiv*: https://doi.org/10.64898/2026.06.10.731385 
+📜 Lawn et al. (2026) *Human Brain Mapping*: https://doi.org/10.1002/hbm.70645
 
 📜 Guo et al. (2026) *Progress in Neuro-Psychopharmacology and Biological Psychiatry*: https://doi.org/10.1016/j.pnpbp.2026.111883
 
 📜 Orsenigo et al. (2026) *bioRxiv* https://doi.org/10.64898/2026.08.26.747212
 
 📜 Levitis et al. (2026) *medRxiv* https://doi.org/10.64898/2026.08.28.26361643
+
+📜 Zaffina et al. (2026) *bioRxiv* https://www.biorxiv.org/content/10.64898/2026.09.26.754452
 
 
 ## ❓📧 Questions, comments, or suggestions always welcome!
