@@ -176,7 +176,7 @@ cat('aseg_subcortex regions:', paste(aseg_regions, collapse = ', '), '\n')
 # [4] "thalamus_anterior"  "pallidum"           "accumbens"
 # [7] "putamen"            "caudate"
 
-# SUIT_cerebellar_lobule and Brainstem_Navigator return a named list
+# SUIT_cerebellar_lobule and any atlas with 'B' regions (bilateral/midline) return a named list
 suit_regions <- get_atlas_regions('SUIT_cerebellar_lobule')
 cat('SUIT hemisphere regions:', paste(suit_regions$hemisphere_regions, collapse = ', '), '\n')
 cat('SUIT vermis regions:', paste(suit_regions$vermis_regions, collapse = ', '), '\n')

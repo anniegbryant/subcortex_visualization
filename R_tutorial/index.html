@@ -1278,7 +1278,7 @@ defined in the atlas (including capitalization and spacing). Use
 <span class="c1"># [4] &quot;thalamus_anterior&quot;  &quot;pallidum&quot;           &quot;accumbens&quot;</span>
 <span class="c1"># [7] &quot;putamen&quot;            &quot;caudate&quot;</span>
 
-<span class="c1"># SUIT_cerebellar_lobule and Brainstem_Navigator return a named list</span>
+<span class="c1"># SUIT_cerebellar_lobule and any atlas with &#39;B&#39; regions (bilateral/midline) return a named list</span>
 <span class="n">suit_regions</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">get_atlas_regions</span><span class="p">(</span><span class="s">&#39;SUIT_cerebellar_lobule&#39;</span><span class="p">)</span>
 <span class="nf">cat</span><span class="p">(</span><span class="s">&#39;SUIT hemisphere regions:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">suit_regions</span><span class="o">$</span><span class="n">hemisphere_regions</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;, &#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;\n&#39;</span><span class="p">)</span>
 </code></pre></div>

@@ -1160,98 +1160,7 @@ If None, the maximum of the input values is used.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>subcortex_visualization/plotting.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1121</span>
-<span class="normal">1122</span>
-<span class="normal">1123</span>
-<span class="normal">1124</span>
-<span class="normal">1125</span>
-<span class="normal">1126</span>
-<span class="normal">1127</span>
-<span class="normal">1128</span>
-<span class="normal">1129</span>
-<span class="normal">1130</span>
-<span class="normal">1131</span>
-<span class="normal">1132</span>
-<span class="normal">1133</span>
-<span class="normal">1134</span>
-<span class="normal">1135</span>
-<span class="normal">1136</span>
-<span class="normal">1137</span>
-<span class="normal">1138</span>
-<span class="normal">1139</span>
-<span class="normal">1140</span>
-<span class="normal">1141</span>
-<span class="normal">1142</span>
-<span class="normal">1143</span>
-<span class="normal">1144</span>
-<span class="normal">1145</span>
-<span class="normal">1146</span>
-<span class="normal">1147</span>
-<span class="normal">1148</span>
-<span class="normal">1149</span>
-<span class="normal">1150</span>
-<span class="normal">1151</span>
-<span class="normal">1152</span>
-<span class="normal">1153</span>
-<span class="normal">1154</span>
-<span class="normal">1155</span>
-<span class="normal">1156</span>
-<span class="normal">1157</span>
-<span class="normal">1158</span>
-<span class="normal">1159</span>
-<span class="normal">1160</span>
-<span class="normal">1161</span>
-<span class="normal">1162</span>
-<span class="normal">1163</span>
-<span class="normal">1164</span>
-<span class="normal">1165</span>
-<span class="normal">1166</span>
-<span class="normal">1167</span>
-<span class="normal">1168</span>
-<span class="normal">1169</span>
-<span class="normal">1170</span>
-<span class="normal">1171</span>
-<span class="normal">1172</span>
-<span class="normal">1173</span>
-<span class="normal">1174</span>
-<span class="normal">1175</span>
-<span class="normal">1176</span>
-<span class="normal">1177</span>
-<span class="normal">1178</span>
-<span class="normal">1179</span>
-<span class="normal">1180</span>
-<span class="normal">1181</span>
-<span class="normal">1182</span>
-<span class="normal">1183</span>
-<span class="normal">1184</span>
-<span class="normal">1185</span>
-<span class="normal">1186</span>
-<span class="normal">1187</span>
-<span class="normal">1188</span>
-<span class="normal">1189</span>
-<span class="normal">1190</span>
-<span class="normal">1191</span>
-<span class="normal">1192</span>
-<span class="normal">1193</span>
-<span class="normal">1194</span>
-<span class="normal">1195</span>
-<span class="normal">1196</span>
-<span class="normal">1197</span>
-<span class="normal">1198</span>
-<span class="normal">1199</span>
-<span class="normal">1200</span>
-<span class="normal">1201</span>
-<span class="normal">1202</span>
-<span class="normal">1203</span>
-<span class="normal">1204</span>
-<span class="normal">1205</span>
-<span class="normal">1206</span>
-<span class="normal">1207</span>
-<span class="normal">1208</span>
-<span class="normal">1209</span>
-<span class="normal">1210</span>
-<span class="normal">1211</span>
-<span class="normal">1212</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1212</span>
 <span class="normal">1213</span>
 <span class="normal">1214</span>
 <span class="normal">1215</span>
@@ -1449,7 +1358,112 @@ If None, the maximum of the input values is used.</p>
 <span class="normal">1407</span>
 <span class="normal">1408</span>
 <span class="normal">1409</span>
-<span class="normal">1410</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_subcortical_data</span><span class="p">(</span><span class="n">subcortex_data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atlas</span><span class="o">=</span><span class="s1">&#39;aseg_subcortex&#39;</span><span class="p">,</span> <span class="n">value_column</span><span class="o">=</span><span class="s1">&#39;value&#39;</span><span class="p">,</span> <span class="n">hemisphere</span><span class="o">=</span><span class="s1">&#39;L&#39;</span><span class="p">,</span>  
+<span class="normal">1410</span>
+<span class="normal">1411</span>
+<span class="normal">1412</span>
+<span class="normal">1413</span>
+<span class="normal">1414</span>
+<span class="normal">1415</span>
+<span class="normal">1416</span>
+<span class="normal">1417</span>
+<span class="normal">1418</span>
+<span class="normal">1419</span>
+<span class="normal">1420</span>
+<span class="normal">1421</span>
+<span class="normal">1422</span>
+<span class="normal">1423</span>
+<span class="normal">1424</span>
+<span class="normal">1425</span>
+<span class="normal">1426</span>
+<span class="normal">1427</span>
+<span class="normal">1428</span>
+<span class="normal">1429</span>
+<span class="normal">1430</span>
+<span class="normal">1431</span>
+<span class="normal">1432</span>
+<span class="normal">1433</span>
+<span class="normal">1434</span>
+<span class="normal">1435</span>
+<span class="normal">1436</span>
+<span class="normal">1437</span>
+<span class="normal">1438</span>
+<span class="normal">1439</span>
+<span class="normal">1440</span>
+<span class="normal">1441</span>
+<span class="normal">1442</span>
+<span class="normal">1443</span>
+<span class="normal">1444</span>
+<span class="normal">1445</span>
+<span class="normal">1446</span>
+<span class="normal">1447</span>
+<span class="normal">1448</span>
+<span class="normal">1449</span>
+<span class="normal">1450</span>
+<span class="normal">1451</span>
+<span class="normal">1452</span>
+<span class="normal">1453</span>
+<span class="normal">1454</span>
+<span class="normal">1455</span>
+<span class="normal">1456</span>
+<span class="normal">1457</span>
+<span class="normal">1458</span>
+<span class="normal">1459</span>
+<span class="normal">1460</span>
+<span class="normal">1461</span>
+<span class="normal">1462</span>
+<span class="normal">1463</span>
+<span class="normal">1464</span>
+<span class="normal">1465</span>
+<span class="normal">1466</span>
+<span class="normal">1467</span>
+<span class="normal">1468</span>
+<span class="normal">1469</span>
+<span class="normal">1470</span>
+<span class="normal">1471</span>
+<span class="normal">1472</span>
+<span class="normal">1473</span>
+<span class="normal">1474</span>
+<span class="normal">1475</span>
+<span class="normal">1476</span>
+<span class="normal">1477</span>
+<span class="normal">1478</span>
+<span class="normal">1479</span>
+<span class="normal">1480</span>
+<span class="normal">1481</span>
+<span class="normal">1482</span>
+<span class="normal">1483</span>
+<span class="normal">1484</span>
+<span class="normal">1485</span>
+<span class="normal">1486</span>
+<span class="normal">1487</span>
+<span class="normal">1488</span>
+<span class="normal">1489</span>
+<span class="normal">1490</span>
+<span class="normal">1491</span>
+<span class="normal">1492</span>
+<span class="normal">1493</span>
+<span class="normal">1494</span>
+<span class="normal">1495</span>
+<span class="normal">1496</span>
+<span class="normal">1497</span>
+<span class="normal">1498</span>
+<span class="normal">1499</span>
+<span class="normal">1500</span>
+<span class="normal">1501</span>
+<span class="normal">1502</span>
+<span class="normal">1503</span>
+<span class="normal">1504</span>
+<span class="normal">1505</span>
+<span class="normal">1506</span>
+<span class="normal">1507</span>
+<span class="normal">1508</span>
+<span class="normal">1509</span>
+<span class="normal">1510</span>
+<span class="normal">1511</span>
+<span class="normal">1512</span>
+<span class="normal">1513</span>
+<span class="normal">1514</span>
+<span class="normal">1515</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_subcortical_data</span><span class="p">(</span><span class="n">subcortex_data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atlas</span><span class="o">=</span><span class="s1">&#39;aseg_subcortex&#39;</span><span class="p">,</span> <span class="n">value_column</span><span class="o">=</span><span class="s1">&#39;value&#39;</span><span class="p">,</span> <span class="n">hemisphere</span><span class="o">=</span><span class="s1">&#39;L&#39;</span><span class="p">,</span>  
                           <span class="n">views</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;medial&#39;</span><span class="p">,</span> <span class="s1">&#39;lateral&#39;</span><span class="p">],</span> <span class="n">line_thickness</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">line_color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span>
                           <span class="n">plot_title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fill_title</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">NA_fill</span><span class="o">=</span><span class="s2">&quot;#cccccc&quot;</span><span class="p">,</span> <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
                           <span class="n">fill_by_significance</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">nonsig_fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>   
@@ -1619,11 +1633,16 @@ If None, the maximum of the input values is used.</p>
 
     <span class="c1"># Generate plot</span>
 
-    <span class="c1"># Case 1: Brainstem_Navigator atlas, where all regions are included in the same SVG for each hemisphere/view</span>
-    <span class="k">if</span> <span class="n">atlas</span> <span class="o">==</span> <span class="s1">&#39;Brainstem_Navigator&#39;</span><span class="p">:</span>
+    <span class="c1"># Work out how this atlas&#39;s vector graphics are stored (SUIT has its own single-SVG layout)</span>
+    <span class="n">svg_layout</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">atlas</span> <span class="o">==</span> <span class="s1">&#39;SUIT_cerebellar_lobule&#39;</span> <span class="k">else</span> <span class="n">_detect_svg_layout</span><span class="p">(</span><span class="n">atlas</span><span class="p">,</span> <span class="n">atlas_data_path</span><span class="p">)</span>
+
+    <span class="c1"># Case 1: composite atlases, where all regions are traced in the same SVG for each hemisphere/view</span>
+    <span class="c1"># and identified by their &lt;title&gt; (e.g., Brainstem_Navigator, or any manually traced atlas)</span>
+    <span class="k">if</span> <span class="n">svg_layout</span> <span class="o">==</span> <span class="s1">&#39;composite&#39;</span><span class="p">:</span>
         <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">_plot_helper</span><span class="p">(</span>
-            <span class="n">atlas_ordering</span><span class="p">,</span> 
+            <span class="n">atlas_ordering</span><span class="p">,</span>
             <span class="n">atlas_data_path</span><span class="p">,</span>
+            <span class="n">atlas</span><span class="o">=</span><span class="n">atlas</span><span class="p">,</span>
             <span class="n">value_column</span><span class="o">=</span><span class="n">value_column</span><span class="p">,</span>
             <span class="n">hemisphere</span><span class="o">=</span><span class="n">hemisphere</span><span class="p">,</span>
             <span class="n">subcortex_data</span><span class="o">=</span><span class="n">subcortex_data</span><span class="p">,</span>
@@ -1683,7 +1702,7 @@ If None, the maximum of the input values is used.</p>
         <span class="n">flat_axes</span>      <span class="o">=</span> <span class="p">[</span><span class="n">ax</span><span class="p">]</span>
         <span class="n">is_multi_panel</span> <span class="o">=</span> <span class="kc">False</span>
 
-    <span class="c1"># For all other atlases</span>
+    <span class="c1"># Case 3: per-region atlases, with one SVG per region/hemisphere/view in vectors/</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">svg_dir</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">atlas_data_path</span><span class="si">}</span><span class="s1">/vectors/&#39;</span>
 
@@ -1710,6 +1729,14 @@ If None, the maximum of the input values is used.</p>
 
     <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">h_pad</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
 
+    <span class="c1"># tight_layout() doesn&#39;t reliably size the gap between rows when panels use</span>
+    <span class="c1"># ax.set_aspect(&#39;equal&#39;) with very different data extents per row (e.g.</span>
+    <span class="c1"># hemisphere=&#39;both&#39; with both lateral/medial and superior/inferior views</span>
+    <span class="c1"># selected), and can even compute a negative hspace, making the two rows</span>
+    <span class="c1"># visually overlap. Enforce a sane minimum gap whenever there are 2 rows.</span>
+    <span class="k">if</span> <span class="n">is_multi_panel</span> <span class="ow">and</span> <span class="n">axes</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">axes</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">hspace</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">fig</span><span class="o">.</span><span class="n">subplotpars</span><span class="o">.</span><span class="n">hspace</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))</span>
+
     <span class="c1"># Add a legend if requested — must come AFTER tight_layout so the</span>
     <span class="c1"># colorbar / subplots_adjust reservation is not overwritten.</span>
     <span class="k">if</span> <span class="n">show_legend</span><span class="p">:</span>
@@ -1723,12 +1750,13 @@ If None, the maximum of the input values is used.</p>
             <span class="n">_add_legend</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">flat_axes</span> <span class="k">if</span> <span class="n">is_multi_panel</span> <span class="k">else</span> <span class="n">legend_ax</span><span class="p">,</span>
                        <span class="n">multi_panel</span><span class="o">=</span><span class="n">is_multi_panel</span><span class="p">,</span>
                        <span class="n">fig</span><span class="o">=</span><span class="n">fig</span><span class="p">,</span> <span class="n">value_column</span><span class="o">=</span><span class="n">value_column</span><span class="p">,</span> <span class="n">atlas_ordering</span><span class="o">=</span><span class="n">atlas_ordering</span><span class="p">,</span>
-                       <span class="n">cmap_colors</span><span class="o">=</span><span class="n">cmap_colors</span><span class="p">,</span> <span class="n">fill_title</span><span class="o">=</span><span class="n">fill_title</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="n">ncols</span><span class="p">)</span>
+                       <span class="n">cmap_colors</span><span class="o">=</span><span class="n">cmap_colors</span><span class="p">,</span> <span class="n">fill_title</span><span class="o">=</span><span class="n">fill_title</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="n">ncols</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fontsize</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">discrete</span><span class="p">:</span>
             <span class="n">_add_legend</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">flat_axes</span> <span class="k">if</span> <span class="n">is_multi_panel</span> <span class="k">else</span> <span class="n">legend_ax</span><span class="p">,</span>
                        <span class="n">multi_panel</span><span class="o">=</span><span class="n">is_multi_panel</span><span class="p">,</span>
                        <span class="n">fig</span><span class="o">=</span><span class="n">fig</span><span class="p">,</span> <span class="n">value_column</span><span class="o">=</span><span class="n">value_column</span><span class="p">,</span> <span class="n">atlas_ordering</span><span class="o">=</span><span class="n">atlas_ordering</span><span class="p">,</span>
-                       <span class="n">color_lookup</span><span class="o">=</span><span class="n">color_lookup</span><span class="p">,</span> <span class="n">fill_domain</span><span class="o">=</span><span class="n">fill_domain</span><span class="p">,</span> <span class="n">fill_title</span><span class="o">=</span><span class="n">fill_title</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="n">ncols</span><span class="p">)</span>
+                       <span class="n">color_lookup</span><span class="o">=</span><span class="n">color_lookup</span><span class="p">,</span> <span class="n">fill_domain</span><span class="o">=</span><span class="n">fill_domain</span><span class="p">,</span> <span class="n">fill_title</span><span class="o">=</span><span class="n">fill_title</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="n">ncols</span><span class="p">,</span>
+                       <span class="n">fontsize</span><span class="o">=</span><span class="n">fontsize</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_add_legend</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">flat_axes</span> <span class="k">if</span> <span class="n">is_multi_panel</span> <span class="k">else</span> <span class="n">legend_ax</span><span class="p">,</span>
                        <span class="n">multi_panel</span><span class="o">=</span><span class="n">is_multi_panel</span><span class="p">,</span>
@@ -1940,7 +1968,8 @@ performed and an error will be raised if affines or dimensions do not match.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>subcortex_visualization/segmentation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 16</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 15</span>
+<span class="normal"> 16</span>
 <span class="normal"> 17</span>
 <span class="normal"> 18</span>
 <span class="normal"> 19</span>
@@ -2183,7 +2212,14 @@ performed and an error will be raised if affines or dimensions do not match.</p>
 <span class="normal">256</span>
 <span class="normal">257</span>
 <span class="normal">258</span>
-<span class="normal">259</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">parcel_segstats</span><span class="p">(</span><span class="n">input_vol</span><span class="p">,</span> <span class="n">atlas_space</span><span class="o">=</span><span class="s1">&#39;MNI152NLin6Asym&#39;</span><span class="p">,</span> 
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">parcel_segstats</span><span class="p">(</span><span class="n">input_vol</span><span class="p">,</span> <span class="n">atlas_space</span><span class="o">=</span><span class="s1">&#39;MNI152NLin6Asym&#39;</span><span class="p">,</span> 
                     <span class="n">atlas</span><span class="o">=</span><span class="s1">&#39;aseg_subcortex&#39;</span><span class="p">,</span> <span class="n">func_name</span><span class="o">=</span><span class="s1">&#39;Functional map&#39;</span><span class="p">,</span> <span class="n">parc_stat</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span>
                     <span class="n">ignore_background</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">background_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -2230,6 +2266,8 @@ performed and an error will be raised if affines or dimensions do not match.</p>
 <span class="sd">    -----</span>
 <span class="sd">    - Users should ensure that the input volume is in the same standard space as the atlas specified by `atlas_space` to avoid issues with affine and spatial dimension mismatches. If resampling is necessary, users must specify an interpolation method.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.image</span><span class="w"> </span><span class="kn">import</span> <span class="n">resample_img</span>
+
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">atlas</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">atlas</span> <span class="o">=</span> <span class="p">[</span><span class="n">atlas</span><span class="p">]</span>
@@ -2251,9 +2289,15 @@ performed and an error will be raised if affines or dimensions do not match.</p>
     <span class="c1"># Iterate over user-specified atlas(es)</span>
     <span class="k">for</span> <span class="n">this_atlas</span> <span class="ow">in</span> <span class="n">atlas</span><span class="p">:</span>
 
-        <span class="k">if</span> <span class="n">this_atlas</span> <span class="o">==</span> <span class="s1">&#39;Brainstem_Navigator&#39;</span><span class="p">:</span>
+        <span class="c1"># Atlases are stored either as one labelled volume (&#39;{atlas}.nii.gz&#39; or &#39;{atlas}_subcortex.nii.gz&#39;)</span>
+        <span class="c1"># or as one binary NIfTI file per ROI (e.g., Brainstem_Navigator); detect which from the files present</span>
+        <span class="n">atlas_dir</span> <span class="o">=</span> <span class="n">files</span><span class="p">(</span><span class="s2">&quot;subcortex_visualization.atlases&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">atlas_space</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">this_atlas</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">single_volume_names</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">this_atlas</span><span class="si">}</span><span class="s2">.nii.gz&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">this_atlas</span><span class="si">}</span><span class="s2">_subcortex.nii.gz&quot;</span><span class="p">}</span>
+        <span class="n">one_file_per_roi</span> <span class="o">=</span> <span class="p">(</span><span class="n">atlas_dir</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span>
+                            <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">single_volume_names</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">atlas_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
+
+        <span class="k">if</span> <span class="n">one_file_per_roi</span><span class="p">:</span>
             <span class="c1"># One NIFTI file per ROI — discover all .nii.gz files in the atlas directory</span>
-            <span class="n">atlas_dir</span> <span class="o">=</span> <span class="n">files</span><span class="p">(</span><span class="s2">&quot;subcortex_visualization.atlases&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">atlas_space</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">this_atlas</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="n">nifti_files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">atlas_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.nii.gz&#39;</span><span class="p">)])</span>
 
             <span class="k">for</span> <span class="n">roi_idx</span><span class="p">,</span> <span class="n">nifti_path</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nifti_files</span><span class="p">):</span>
@@ -2495,7 +2539,8 @@ performed and an error will be raised if affines or dimensions do not match.</p>
               <div class="doc-md-description">
                 <p>For most atlases: a 1-D array of region names ordered by segmentation index.
 For 'SUIT_cerebellar_lobule': a tuple of (hemisphere_regions, vermis_regions).
-For 'Brainstem_Navigator': a tuple of (hemisphere_regions, midline_regions).</p>
+For atlases with midline regions (Hemisphere 'B' in the ordering file, e.g. 'Brainstem_Navigator'):
+a tuple of (hemisphere_regions, midline_regions).</p>
               </div>
             </td>
           </tr>
@@ -2552,13 +2597,7 @@ For 'Brainstem_Navigator': a tuple of (hemisphere_regions, midline_regions).</p>
 <span class="normal">52</span>
 <span class="normal">53</span>
 <span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
-<span class="normal">61</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_atlas_regions</span><span class="p">(</span><span class="n">atlas_name</span><span class="p">):</span>
+<span class="normal">55</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_atlas_regions</span><span class="p">(</span><span class="n">atlas_name</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Return the names of regions in a given subcortical or cerebellar atlas.</span>
 
@@ -2572,7 +2611,8 @@ For 'Brainstem_Navigator': a tuple of (hemisphere_regions, midline_regions).</p>
 <span class="sd">    np.ndarray or tuple of np.ndarray</span>
 <span class="sd">        For most atlases: a 1-D array of region names ordered by segmentation index.</span>
 <span class="sd">        For &#39;SUIT_cerebellar_lobule&#39;: a tuple of (hemisphere_regions, vermis_regions).</span>
-<span class="sd">        For &#39;Brainstem_Navigator&#39;: a tuple of (hemisphere_regions, midline_regions).</span>
+<span class="sd">        For atlases with midline regions (Hemisphere &#39;B&#39; in the ordering file, e.g. &#39;Brainstem_Navigator&#39;):</span>
+<span class="sd">        a tuple of (hemisphere_regions, midline_regions).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="c1"># If the atlas is the SUIT cerebellar lobules, use hemisphere of &#39;both&#39;</span>
@@ -2583,35 +2623,28 @@ For 'Brainstem_Navigator': a tuple of (hemisphere_regions, midline_regions).</p>
         <span class="n">atlas_ordering</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;subcortex_visualization&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;data/</span><span class="si">{</span><span class="n">atlas_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">atlas_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">hemisphere</span><span class="si">}</span><span class="s2">_ordering.csv&quot;</span><span class="p">))</span>
 
         <span class="c1"># Identify regions for left/right cerebellar hemispheres versus vermis</span>
-        <span class="n">hemisphere_regions</span> <span class="o">=</span> <span class="n">atlas_ordering</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;Hemisphere == &#39;L&#39;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
-        <span class="n">vermis_regions</span> <span class="o">=</span> <span class="n">atlas_ordering</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;Hemisphere==&#39;V&#39;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+        <span class="n">hemisphere_regions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">atlas_ordering</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;Hemisphere == &#39;L&#39;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+        <span class="n">vermis_regions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">atlas_ordering</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;Hemisphere==&#39;V&#39;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
 
         <span class="c1"># Return both lists of regions as a tuple</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">hemisphere_regions</span><span class="p">,</span> <span class="n">vermis_regions</span><span class="p">)</span>
 
-    <span class="c1"># If atlas is Brainstem_Navigator, some regions are &#39;B&#39; (both) and some regions are &#39;L&#39; or &#39;R&#39;</span>
-    <span class="k">if</span> <span class="n">atlas_name</span> <span class="o">==</span> <span class="s1">&#39;Brainstem_Navigator&#39;</span><span class="p">:</span>
-        <span class="c1"># Load ordering file</span>
-        <span class="n">atlas_ordering</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;subcortex_visualization&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;data/</span><span class="si">{</span><span class="n">atlas_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">atlas_name</span><span class="si">}</span><span class="s2">_L_ordering.csv&quot;</span><span class="p">))</span>
+    <span class="c1"># Load the left-hemisphere ordering file just to get names</span>
+    <span class="n">atlas_ordering</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;subcortex_visualization&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;data/</span><span class="si">{</span><span class="n">atlas_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">atlas_name</span><span class="si">}</span><span class="s2">_L_ordering.csv&quot;</span><span class="p">))</span>
 
+    <span class="c1"># If some regions are midline (&#39;B&#39;, e.g. Brainstem_Navigator) and some are &#39;L&#39; or &#39;R&#39;, return both sets</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">atlas_ordering</span><span class="p">[</span><span class="s1">&#39;Hemisphere&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;B&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
         <span class="c1"># Sort by segmentation index and print the array of region names</span>
-        <span class="n">hemisphere_regions</span> <span class="o">=</span> <span class="n">atlas_ordering</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;Hemisphere==&#39;L&#39;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
-        <span class="n">midline_regions</span> <span class="o">=</span> <span class="n">atlas_ordering</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;Hemisphere==&#39;B&#39;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+        <span class="n">hemisphere_regions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">atlas_ordering</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;Hemisphere==&#39;L&#39;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+        <span class="n">midline_regions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">atlas_ordering</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;Hemisphere==&#39;B&#39;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
 
         <span class="c1"># Return both lists of regions as a tuple</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">hemisphere_regions</span><span class="p">,</span> <span class="n">midline_regions</span><span class="p">)</span>
 
-    <span class="c1"># Else, use left hemisphere just to get names</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">hemisphere</span><span class="o">=</span><span class="s1">&#39;L&#39;</span>
+    <span class="c1"># Else, sort by segmentation index and return the array of region names</span>
+    <span class="n">unique_regions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">atlas_ordering</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
 
-        <span class="c1"># Load ordering file</span>
-        <span class="n">atlas_ordering</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;subcortex_visualization&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;data/</span><span class="si">{</span><span class="n">atlas_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">atlas_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">hemisphere</span><span class="si">}</span><span class="s2">_ordering.csv&quot;</span><span class="p">))</span>
-
-        <span class="c1"># Sort by segmentation index and print the array of region names</span>
-        <span class="n">unique_regions</span> <span class="o">=</span> <span class="n">atlas_ordering</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;seg_index&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
-
-        <span class="k">return</span> <span class="n">unique_regions</span>
+    <span class="k">return</span> <span class="n">unique_regions</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
